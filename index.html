@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 극장</title>
+<meta name="claude:search" content="컴퓨터 그림 속 프로필 선택 화면에서 비밀번호를 입력해 들어가는 커플 추억 사이트. 영화 포스터, 추억 사진, 카드, 편지 페이지가 있는 어두운 스트리밍 서비스 느낌의 페이지.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2/dist/galmuri.css">
+<style>
+:root{--bg:#121014;--card:#221d26;--fg:#f6f1f4;--sub:#a89ea8;--pink:#ff6f91}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;min-height:100vh;word-break:keep-all}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+[hidden]{display:none!important}
+#home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* ===== 첫 화면: 레트로 PC ===== */
+#home{background:radial-gradient(circle at 50% 40%,#eaf8ff 0,#a9dcfa 45%,#72bdf0 100%);font-family:"Galmuri11",sans-serif;padding:20px 10px}
+.pc{width:min(640px,100%);transition:transform .6s ease,opacity .6s}
+.pc.zoom{transform:scale(2.2);opacity:0}
+.monitor{position:relative;z-index:1;width:94%;margin:0 auto;padding:26px 28px 0;border-radius:26px 26px 18px 18px;background:linear-gradient(160deg,#fff 0,#f3f1ec 55%,#d9d6ce 100%);box-shadow:inset 2px 2px 0 #fff,inset -5px -7px 12px #bdb9af80,0 6px 0 #c4c0b6,0 22px 30px #174a7050}
+.bezel{padding:14px;border-radius:14px;background:linear-gradient(#cfccc4,#f1efea);box-shadow:inset 0 4px 8px #0000002e,0 1px 0 #fff}
+.screen{position:relative;overflow:hidden;border-radius:18px/22px;min-height:370px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 16px;text-align:center;border:3px solid #3d443c;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000018 2px 4px),repeating-linear-gradient(90deg,#0000 0 3px,#ffffff10 3px 5px),#2c9a4b}
+.screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff38,#fff0 35%);box-shadow:inset 0 0 36px #00000073}
+.logo{font-size:clamp(30px,8vw,46px);font-weight:700;color:#fff;text-shadow:3px 3px 0 #14306b,-1px -1px 0 #14306b;line-height:1.2}
+.screen h1{font-size:clamp(12px,3.3vw,16px);font-weight:400;color:#07240f;margin:10px 0 20px}
+.profiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;align-items:start}
+.profile .av{aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:clamp(30px,7vw,48px);border:4px solid #1d2f8f;box-shadow:3px 3px 0 #0005;margin-bottom:8px}
+.profile .av img{width:100%;height:100%;object-fit:cover}
+.profile:hover .av,.profile:active .av{border-color:#ffe45c}
+.profile:active .av{transform:translate(2px,2px)}
+.profile span{display:block;font-size:12px;color:#fff;text-shadow:1px 1px 0 #06220e;line-height:1.5}
+.panel{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:14px 4px 16px}
+.panel b{margin-right:auto;font-size:11px;font-weight:400;color:#8b877d;letter-spacing:.15em}
+.panel i{width:20px;height:9px;border-radius:5px;background:#e4e1da;box-shadow:0 2px 0 #aaa69c}
+.panel i.led{width:7px;height:7px;background:#45e07a;box-shadow:0 0 6px #45e07a;margin-left:8px}
+.panel i.power{width:26px;height:26px;border-radius:6px}
+.neck{width:40%;height:28px;margin:0 auto;background:linear-gradient(#a9a59b,#e9e7e1);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.foot{width:56%;height:20px;margin:0 auto;border-radius:40% 40% 8px 8px;background:linear-gradient(#fff,#e2dfd8);box-shadow:0 5px 0 #c4c0b6,0 12px 18px #174a7040}
+.keys{margin:24px auto 0;width:100%;padding:12px 12px 16px;display:flex;gap:10px;border-radius:12px;background:linear-gradient(#f8f7f3,#e3e0d9);box-shadow:inset 0 1px 0 #fff,0 8px 0 #c4c0b6,0 18px 24px #174a7050;transform:perspective(700px) rotateX(24deg);transform-origin:top}
+.keys div{display:grid;gap:4px;align-content:start}
+.keys .main{flex:4;grid-template-columns:repeat(14,1fr)}
+.keys .num{flex:1;grid-template-columns:repeat(4,1fr)}
+.keys i{height:14px;border-radius:3px;background:linear-gradient(#fff,#efede7);box-shadow:0 3px 0 #aeaa9f}
+.keys i.space{grid-column:4/12}
+@media(max-width:520px){
+ .monitor{width:100%;padding:14px 12px 0}
+ .bezel{padding:8px}
+ .screen{min-height:300px;padding:24px 7px}
+ .profiles{gap:6px}
+ .profile .av{border-width:3px}
+ .profile span{font-size:10px;letter-spacing:-.04em}
+ #home{padding:20px 6px}
+ .keys{gap:6px;padding:8px 8px 12px}.keys div{gap:2px}.keys i{height:10px}
+}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;z-index:5;overflow:auto}
+.modal h2{font-size:18px;margin-bottom:18px}
+#pw{font-size:32px;letter-spacing:.5em;text-align:center;width:220px;background:var(--card);border:2px solid #554b5c;border-radius:10px;color:#fff;padding:10px 0 10px .5em}
+#err{color:var(--pink);height:24px;margin:10px}
+.btn{background:var(--pink);color:#1b0b10;font-weight:700;border-radius:8px;padding:10px 24px;margin:4px}
+.ghost{color:var(--sub);padding:10px}
+#page{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+.top h2{font-size:clamp(18px,4vw,28px)}
+.top button{border:1px solid #554b5c;border-radius:8px;padding:8px 12px;white-space:nowrap;font-size:13px}
+h3{margin:24px 0 10px;font-size:17px}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.poster{flex:0 0 140px;scroll-snap-align:start}
+.ph{background:linear-gradient(150deg,#3a2f44,#221d26);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px;overflow:hidden;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover}
+.poster .ph{aspect-ratio:2/3}
+.poster p{font-size:13px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.grid .ph{aspect-ratio:4/3}
+.grid p{margin-top:6px;font-size:14px}
+.box{width:min(520px,100%);margin:auto}
+.box .ph{aspect-ratio:4/3;margin-bottom:6px}
+.box p{color:var(--sub);font-size:14px;margin-bottom:18px}
+.flip{aspect-ratio:1;background:var(--card);border-radius:12px;padding:14px;font-size:15px;line-height:1.6}
+.flip.on{background:var(--pink);color:#1b0b10}
+.letterwrap{max-width:560px;margin:0 auto;text-align:center}
+.letterwrap>button{width:100%}
+.letterwrap .ph{aspect-ratio:4/5}
+.letter{background:#fbf5ea;color:#3a2c2c;border-radius:8px;padding:32px 24px;margin-top:18px;text-align:left;line-height:2;white-space:pre-line}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<main id="home">
+ <div class="pc" id="pc">
+  <div class="monitor"><div class="bezel"><div class="screen"><div class="logo">우리 극장</div><h1>프로필을 눌러서 시작해</h1><div class="profiles" id="profiles"></div></div></div><div class="panel" aria-hidden="true"><b>OUR PC</b><i></i><i></i><i class="led"></i><i class="power"></i></div></div>
+  <div class="neck"></div><div class="foot"></div>
+  <div class="keys" aria-hidden="true"><div class="main" id="keys"></div><div class="num" id="num"></div></div>
+ </div>
+</main>
+
+<main id="page" hidden>
+ <div class="top"><h2 id="title"></h2><button id="back">프로필 바꾸기</button></div>
+ <div id="content"></div>
+</main>
+
+<div class="modal" id="lock" hidden>
+ <h2 id="who"></h2>
+ <form id="form">
+  <input id="pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="비밀번호">
+  <div id="err" role="alert"></div>
+  <button class="btn">들어가기</button><button type="button" class="ghost" id="cancel">취소</button>
+ </form>
+</div>
+<div class="modal" id="album" hidden></div>
+
+<script>
+/* ===== 여기만 고치면 내용이 바뀜. img에 사진 파일 이름을 넣으면 됨 ===== */
+const MOVIES={
+ "같이 본 영화":[1,2,3,4,5,6].map(i=>({title:"영화 "+i,img:""})),
+ "보고 싶은 영화":[1,2,3,4,5,6].map(i=>({title:"영화 "+i,img:""})),
+ "같이 본 드라마":[1,2,3,4,5,6].map(i=>({title:"드라마 "+i,img:""}))
+};
+const MEMORIES=Array.from({length:10},(_,i)=>({title:"추억 "+(i+1),img:"",photos:[1,2,3].map(()=>({img:"",note:"여기에 사진 설명"}))}));
+const REASONS=Array.from({length:12},(_,i)=>"좋아하는 이유 "+(i+1)+"번을 여기에 적어줘");
+const LETTER={img:"",text:"여기에 편지를 넣을 거야.\n\n줄 바꿈도 그대로 보여."};
+/* ================================================================ */
+
+const PROFILES=[
+ {name:"처음 만난 지",pw:"200",img:"",icon:"🎬",color:"#5b3fa8",page:movies},
+ {name:"처음 만난 날",pw:"0725",img:"",icon:"📷",color:"#1f7a78",page:memories},
+ {name:"봄에 태어난 아이는 사랑에 강하대",pw:"0403",img:"",icon:"🌸",color:"#c04a72",page:reasons},
+ {name:"네 마누라 생일",pw:"0725",img:"",icon:"💌",color:"#b56a22",page:letter}
+];
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+function photo(src,label){const d=el("div","ph");if(src){const i=el("img");i.src=src;i.alt=label;d.append(i)}else d.textContent="사진 자리";return d}
+let current;
+
+PROFILES.forEach(p=>{const b=el("button","profile"),a=el("div","av",p.img?"":p.icon);a.style.background=p.color;if(p.img){const i=el("img");i.src=p.img;i.alt="";a.append(i)}b.append(a,el("span","",p.name));
+ b.onclick=()=>{current=p;$("who").textContent=p.name;$("pw").value="";$("err").textContent="";$("lock").hidden=false;$("pw").focus()};$("profiles").append(b)});
+for(let i=0;i<16;i++)$("num").append(el("i"));
+for(let i=0;i<42;i++)$("keys").append(el("i"));
+$("keys").append(el("i","space"));
+
+$("form").onsubmit=e=>{e.preventDefault();
+ if($("pw").value!==current.pw){$("err").textContent="비밀번호가 틀렸어. 다시!";$("pw").value="";return}
+ $("lock").hidden=true;$("pc").classList.add("zoom");
+ setTimeout(()=>{$("home").hidden=true;$("page").hidden=false;$("title").textContent=current.name;$("content").replaceChildren();current.page($("content"));scrollTo(0,0)},600)};
+$("cancel").onclick=()=>$("lock").hidden=true;
+$("back").onclick=()=>{$("page").hidden=true;$("home").hidden=false;requestAnimationFrame(()=>$("pc").classList.remove("zoom"))};
+addEventListener("keydown",e=>{if(e.key==="Escape"){$("lock").hidden=true;$("album").hidden=true}});
+
+function movies(root){for(const [name,list] of Object.entries(MOVIES)){const row=el("div","row");
+ list.forEach(m=>{const d=el("div","poster");d.append(photo(m.img,m.title),el("p","",m.title));row.append(d)});root.append(el("h3","",name),row)}}
+function memories(root){const g=el("div","grid");
+ MEMORIES.forEach(m=>{const b=el("button");b.append(photo(m.img,m.title),el("p","",m.title));
+  b.onclick=()=>{const box=el("div","box"),x=el("button","btn","닫기");x.onclick=()=>$("album").hidden=true;box.append(el("h2","",m.title));
+   m.photos.forEach(s=>box.append(photo(s.img,s.note),el("p","",s.note)));box.append(x);$("album").replaceChildren(box);$("album").hidden=false;$("album").scrollTop=0};g.append(b)});
+ root.append(g)}
+function reasons(root){root.append(el("h3","","내가 널 좋아하는 이유 (눌러봐)"));const g=el("div","grid");
+ REASONS.forEach((r,i)=>{const b=el("button","flip","♡ "+(i+1));b.onclick=()=>{const on=b.classList.toggle("on");b.textContent=on?r:"♡ "+(i+1)};g.append(b)});root.append(g)}
+function letter(root){const w=el("div","letterwrap"),b=el("button"),t=el("div","letter",LETTER.text);t.hidden=true;
+ b.append(photo(LETTER.img,"편지 사진"),el("p","","사진을 눌러봐 💌"));b.onclick=()=>{t.hidden=!t.hidden;if(!t.hidden)t.scrollIntoView({behavior:"smooth",block:"nearest"})};w.append(b,t);root.append(w)}
+</script></body></html>
